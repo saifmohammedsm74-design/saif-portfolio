@@ -3,309 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Saif, 19, Python and browser automation. Learning German to do an Ausbildung in Germany.">
-<title>Saif Portfolio</title>
+<meta name="description" content="Saif Mohamed, AI student from Egypt building Python and browser automation projects.">
+<title>Saif Mohamed | Python and browser automation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Look: warm night-desert. Near-black ground, sand-coloured text, one amber accent.
-   Big Syne headlines, numbered sections, a terminal card in the hero. */
-:root {
-  --bg: #0c0e11;
-  --surface: #13171c;
-  --ink: #efe8da;
-  --muted: #8e959e;
-  --line: #242a32;
-  --accent: #f2b53a;
-  --accent-ink: #14100a;
-  --good: #52d6a8;
-  --soon: #f2b53a;
-  --glow: rgba(242, 181, 58, 0.12);
-  --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  color-scheme: dark;
+:root{
+  --paper:#eef1f7; --card:#fff; --ink:#111a3a; --soft:#4d5779; --line:#c9d0e3;
+  --cobalt:#2b3fd6; --signal:#ff6a3d; --pass:#0b7a5c; --link:#2b3fd6;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --code:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f0e6;
-    --surface: #fbf8f1;
-    --ink: #18150f;
-    --muted: #6b6558;
-    --line: #ddd5c4;
-    --accent: #b45309;
-    --accent-ink: #fffaf0;
-    --good: #0f766e;
-    --soon: #b45309;
-    --glow: rgba(180, 83, 9, 0.10);
-    color-scheme: light;
-  }
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0e1430;--card:#172047;--ink:#eef1ff;--soft:#adb6da;--line:#303b6b;--cobalt:#2435b8;--pass:#5ad6ae;--link:#9fb0ff}
 }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  background-image: radial-gradient(900px 500px at 85% -10%, var(--glow), transparent 70%);
-  background-repeat: no-repeat;
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.65;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 980px; margin: 0 auto; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; }
-p { margin: 0; }
-a { color: inherit; text-underline-offset: 4px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-
-.mono { font-family: var(--font-mono); }
-.label {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--muted);
-}
-
-/* Top bar */
-.top { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; gap: 16px; flex-wrap: wrap; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; text-decoration: none; }
-.logo b { color: var(--accent); }
-.nav { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 13px; }
-.nav a { text-decoration: none; color: var(--muted); }
-.nav a:hover { color: var(--accent); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;letter-spacing:-.025em}
+h3{font-size:1.6rem;font-weight:600}
+p{margin:0}
+a{color:var(--link);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+button,input{font:inherit}
 
 /* Hero */
-.hero { padding: 56px 0 90px; display: grid; gap: 44px; }
-.hero h1 { font-size: clamp(4.2rem, 17vw, 10.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.88; }
-.hero h1 i { font-style: normal; color: var(--accent); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
-.lede { font-size: clamp(1.1rem, 2.4vw, 1.4rem); max-width: 30ch; }
-.lede strong { color: var(--accent); font-weight: 600; }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.btn {
-  display: inline-block; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line);
-  text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .15s, border-color .15s;
-}
-.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.hero{background:var(--cobalt);color:#fff;padding-bottom:72px}
+.hero a{color:#fff}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;padding-bottom:22px}
+nav div{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:40px}
+h1{font-size:clamp(3rem,6.4vw,5.2rem);font-weight:800;letter-spacing:-.045em;line-height:.92}
+.lede{font-size:1.25rem;max-width:32ch;margin-top:26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.hero .btn.main{background:#fff;border-color:#fff;color:#111a3a}
 
-.term { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
-.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.dot:first-child { background: var(--accent); }
-.term-bar .label { margin-left: auto; }
-.term pre { margin: 0; padding: 18px 16px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.9; overflow-x: auto; }
-.p { color: var(--accent); }
-.g { color: var(--good); }
-.m { color: var(--muted); }
-.cursor { display: inline-block; width: 8px; height: 1em; background: var(--accent); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+/* The automated browser */
+.stage{min-width:0}
+.browser{position:relative;background:#fff;color:#111a3a;border-radius:14px 14px 0 0;overflow:hidden}
+.url{padding:10px 16px;background:#dfe4f3;font:400 13px var(--code);color:#4d5779}
+.form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{font-size:13px;font-weight:600;min-width:0}
+.field output{display:block;margin-top:4px;height:42px;padding:8px 11px;border:2px solid #c9d0e3;border-radius:7px;font:400 15px/22px var(--body);white-space:nowrap;overflow:hidden}
+.send{grid-column:1/-1;padding:11px;border-radius:7px;border:2px solid #111a3a;background:#111a3a;color:#fff;text-align:center;font-weight:600}
+.on{outline:3px solid var(--signal);outline-offset:2px}
+.send.done{background:#0b7a5c;border-color:#0b7a5c}
+.pointer{position:absolute;left:0;top:0;width:24px;height:24px;transition:transform .55s cubic-bezier(.6,0,.2,1);transform:translate(300px,10px);pointer-events:none}
+.script{background:#0b1030;color:#dbe1ff;border-radius:0 0 14px 14px;padding:14px 0;font:400 13px/2 var(--code);overflow-x:auto}
+.script span{display:block;padding:0 16px;white-space:pre;border-left:3px solid transparent;min-width:max-content}
+.script span.live{background:#202a63;border-color:var(--signal)}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px}
+.stage-foot .btn{padding:6px 14px}
 
 /* Sections */
-section { padding: 72px 0; border-top: 1px solid var(--line); }
-.head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 36px; flex-wrap: wrap; }
-.num { font-family: var(--font-mono); color: var(--accent); font-size: 14px; }
-.head h2 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; }
-.about p { max-width: 62ch; font-size: 1.08rem; }
-.about p + p { margin-top: 16px; color: var(--muted); }
+section{padding:88px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px}
+.two p+p{margin-top:16px}
+.lead{font-size:1.25rem}
 
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
-.skill h3 { font-size: 1.1rem; margin-bottom: 14px; }
-.skill .label { display: block; margin-bottom: 6px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font-family: var(--font-mono); font-size: 12.5px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; }
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:40px;padding:36px;background:var(--card);border-radius:18px}
+.project h3{margin-bottom:12px}
+.stack{margin-top:16px;color:var(--soft);font-size:15px;font-weight:500}
+.links{display:flex;gap:20px;margin-top:12px;font-weight:600}
 
-/* Projects */
-.projects { display: flex; flex-direction: column; }
-.project {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start;
-  padding: 30px 12px; border-top: 1px solid var(--line); text-decoration: none; transition: background .2s, padding .2s;
+/* Task demo */
+.todo{border:2px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.todo form{display:flex;gap:8px}
+.todo input{flex:1;min-width:0;padding:9px 12px;border:2px solid var(--line);border-radius:7px;background:transparent;color:var(--ink)}
+.todo ul{list-style:none;margin:12px 0 0;padding:0}
+.todo li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.todo li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.todo li.done span{text-decoration:line-through;color:var(--soft)}
+.todo li button{border:0;background:transparent;color:var(--link);font-size:14px;font-weight:600;cursor:pointer;padding:4px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;font:400 14px var(--code)}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--cobalt);color:#fff}
+
+.minor{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.minor article{padding:28px;border-radius:18px;background:var(--card);min-width:0}
+.minor article.planned{background:transparent;border:2px dashed var(--line)}
+.minor h3{font-size:1.3rem;margin-bottom:8px}
+
+dl{margin:0}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:0}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+
+.contact{margin-top:96px;background:var(--cobalt);color:#fff;padding:80px 0 40px}
+.contact a{color:#fff}
+.mail{display:inline-block;margin-top:24px;font:800 clamp(1.2rem,4.6vw,3rem)/1.2 var(--display);overflow-wrap:anywhere}
+.contact .actions{margin-bottom:56px}
+footer{font-size:14px}
+
+@media (max-width:860px){
+  .hero-grid,.two,.project,.minor{grid-template-columns:minmax(0,1fr)}
+  .project{padding:24px}
+  .row{grid-template-columns:minmax(0,1fr);gap:4px}
 }
-.project:last-child { border-bottom: 1px solid var(--line); }
-a.project:hover { background: var(--surface); padding-left: 22px; }
-.pnum { font-family: var(--font-mono); color: var(--muted); padding-top: 6px; }
-.project h3 { font-size: clamp(1.4rem, 3.6vw, 2.1rem); font-weight: 700; margin-bottom: 10px; }
-.project p { max-width: 58ch; color: var(--muted); }
-.project .chips { margin-top: 16px; }
-.pill { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-.pill.built { color: var(--good); }
-.pill.next { color: var(--soon); }
-.arrow { color: var(--accent); }
-
-/* Courses */
-.courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-.course { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.course h3 { font-size: 1.5rem; font-weight: 700; }
-.course p { color: var(--muted); }
-
-/* Languages */
-.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
-.lang b { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
-.lang span { color: var(--muted); font-size: 0.95rem; }
-.bar { margin-top: 12px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
-
-/* Contact */
-.big-mail { display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 5vw, 2.6rem); overflow-wrap: anywhere; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
-.big-mail:hover { color: var(--accent); }
-.links { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
-.links a { color: var(--ink); }
-.links a:hover { color: var(--accent); }
-
-footer { padding: 36px 0 48px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
-
-@media (max-width: 720px) {
-  .hero { padding-top: 28px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .project { grid-template-columns: minmax(0, 1fr); padding: 26px 0; }
-  a.project:hover { padding-left: 0; }
-  .pnum { padding-top: 0; }
-  .pill { justify-self: start; }
-  .big-mail { font-size: clamp(0.9rem, 4.4vw, 1.5rem); }
-  section { padding: 56px 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
-  .btn:hover { transform: none; }
-  html { scroll-behavior: auto; }
-}
+@media (max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pointer{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="top">
-    <a class="logo" href="#top">saif<b>.</b></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#about">about</a>
-      <a href="#projects">projects</a>
-      <a href="#courses">courses</a>
-      <a href="#contact">contact</a>
-    </nav>
-  </div>
-
-  <header class="hero" id="top">
-    <h1>Saif<i>.</i></h1>
-    <div class="hero-grid">
-      <div>
-        <p class="lede">I'm 19 and <strong>I write Python that does the boring browser work for me.</strong> I'm learning German to train and work in Germany.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">See my projects</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
-      </div>
-      <div class="term" aria-label="Profile summary shown as a terminal">
-        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="label">terminal</span></div>
-<pre><span class="p">$</span> python saif.py
-<span class="g">age</span>       19
-<span class="g">from</span>      Egypt
-<span class="g">codes in</span>  Python
-<span class="g">learning</span>  German, Git
-<span class="g">goal</span>      Ausbildung in Germany
-<span class="g">status</span>    building
-<span class="p">$</span> <span class="cursor"></span></pre>
+<header class="hero" id="top">
+  <nav class="wrap" aria-label="Main">
+    <a href="#top"><strong>Saif Mohamed</strong></a>
+    <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>I make the browser do the work.</h1>
+      <p class="lede">I'm Saif, a 19-year-old AI student from Egypt. I write Python that opens pages, clicks and fills forms for me.</p>
+      <div class="actions">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
-  </header>
 
-  <section class="about" id="about">
-    <div class="head"><span class="num">01</span><h2>Learning by building</h2></div>
-    <p>I started programming by automating tasks I was tired of doing by hand. My first real project is a Python script that drives a browser with Playwright: it opens pages, waits for them to load, clicks through steps and fills in forms.</p>
-    <p>I'm a third-semester student at an AI faculty, and I spent two months teaching basic programming to kids at an academy, which taught me to explain things simply. I'm now moving from single scripts to full projects with a README, version control and a working demo. I'm also learning German, aiming for B1, with the plan of doing an Ausbildung in Germany.</p>
-  </section>
+    <div class="stage">
+      <div class="browser" id="browser" aria-label="Demo: a script fills in a form about Saif">
+        <div class="url">meet-saif.local</div>
+        <div class="form">
+          <div class="field">Name<output id="name">Saif Mohamed</output></div>
+          <div class="field">Studies<output id="studies">AI, 3rd semester</output></div>
+          <div class="field">Builds with<output id="builds">Python, Playwright</output></div>
+          <div class="field">Learning<output id="learning">German, Git</output></div>
+          <div class="send" id="send">Say hello</div>
+        </div>
+        <svg class="pointer" id="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1 4 7-3 1.5-4-7-6 5z" fill="#ff6a3d" stroke="#111a3a" stroke-width="1.5"/></svg>
+      </div>
+      <div class="script" aria-label="The Playwright script for this demo">
+        <span>page.goto("https://meet-saif.local")</span>
+        <span>page.fill("#name", "Saif Mohamed")</span>
+        <span>page.fill("#studies", "AI, 3rd semester")</span>
+        <span>page.fill("#builds", "Python, Playwright")</span>
+        <span>page.fill("#learning", "German, Git")</span>
+        <span>page.click("text=Say hello")</span>
+      </div>
+      <div class="stage-foot">
+        <span id="status" role="status">A replay of how my scripts work.</span>
+        <button class="btn" id="run" type="button">Run again</button>
+      </div>
+    </div>
+  </div>
+</header>
 
-  <section id="skills">
-    <div class="head"><span class="num">02</span><h2>What I work with</h2></div>
-    <div class="skills">
-      <div class="skill"><span class="label">Using now</span><div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">Browser automation</span><span class="chip">JSON</span></div></div>
-      <div class="skill"><span class="label">Building up</span><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Git &amp; GitHub</span></div></div>
-      <div class="skill"><span class="label">Next</span><div class="chips"><span class="chip">Flask</span><span class="chip">SQL</span><span class="chip">REST APIs</span></div></div>
+<main class="wrap">
+  <section class="two" id="about">
+    <h2>Learning by building</h2>
+    <div>
+      <p class="lead">I started programming by automating tasks I was tired of doing by hand.</p>
+      <p>I'm a third-semester student at an AI faculty at Menofia University. I spent two months teaching basic programming to kids at an academy, which taught me to explain things simply.</p>
+      <p>Now I'm moving from single scripts to full projects with a README, version control and a working demo. I'm also learning German, with the plan of doing an Ausbildung in Germany.</p>
     </div>
   </section>
 
   <section id="projects">
-    <div class="head"><span class="num">03</span><h2>Things I've built</h2></div>
-    <div class="projects">
+    <h2>Projects</h2>
 
-      <a class="project" href="https://github.com/saifmohammedsm74-design/task-manager">
-        <span class="pnum">01</span>
-        <div>
-          <h3>Task Manager <span class="arrow">↗</span></h3>
-          <p>A colourful command-line to-do app. You can add, show, complete, edit and delete tasks, and everything is saved to a JSON file so nothing is lost when you close it.</p>
-          <div class="chips"><span class="chip">Python</span><span class="chip">JSON</span><span class="chip">CLI</span></div>
-        </div>
-        <span class="pill built">Built</span>
-      </a>
-
-      <article class="project">
-        <span class="pnum">02</span>
-        <div>
-          <h3>Browser automation scripts</h3>
-          <p>Python scripts that use Playwright to move through a website on their own: loading pages, waiting for elements, clicking and filling forms. I'm cleaning up the code and adding a README so others can run it.</p>
-          <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span></div>
-        </div>
-        <span class="pill built">Built</span>
-      </article>
-
-      <article class="project">
-        <span class="pnum">03</span>
-        <div>
-          <h3>This portfolio</h3>
-          <p>A single page in plain HTML and CSS that collects everything I build in one place. Each new project gets added here with a link to its code.</p>
-          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span></div>
-        </div>
-        <span class="pill built">Live</span>
-      </article>
-
-      <article class="project">
-        <span class="pnum">04</span>
-        <div>
-          <h3>German flashcards with spaced repetition</h3>
-          <p>A small web app that shows German words again just before I would forget them. It supports my own learning and gives me a project with a database, a backend and real daily use.</p>
-          <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLite</span></div>
-        </div>
-        <span class="pill next">Planned</span>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="courses">
-    <div class="head"><span class="num">04</span><h2>Courses</h2></div>
-    <div class="courses">
-      <div class="course">
-        <span class="pill built" style="align-self:flex-start">Completed</span>
-        <h3>AI Fluency</h3>
-        <p>Claude Academy. A course about working with AI in a smart and responsible way: how to give clear instructions, check the results, and stay in control of the work.</p>
-        <a class="btn" style="align-self:flex-start" href="https://academy.claude.com/verify/b3b71a218c2a6fcc2dba0af68928d9a8" target="_blank" rel="noopener">View badge ↗</a>
+    <article class="project">
+      <div>
+        <h3>Task Manager</h3>
+        <p>A colourful command-line to-do app. Add, show, complete, edit and delete tasks. Everything is saved to a JSON file, so nothing is lost when you close it.</p>
+        <p class="stack">Python, JSON, command line</p>
+        <div class="links"><a href="https://github.com/saifmohammedsm74-design/task-manager">View the code</a></div>
       </div>
+      <div class="todo">
+        <form id="add">
+          <input id="new" aria-label="New task" placeholder="Write a task" maxlength="80" autocomplete="off">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <ul id="list"></ul>
+        <p class="note">Try it. This is a small web version of the app; the real one runs in Python.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Browser automation scripts</h3>
+        <p>Python scripts that use Playwright to move through a website on their own. I'm cleaning up the code and adding a README so others can run it.</p>
+        <p class="stack">Python, Playwright</p>
+      </div>
+      <ol class="steps">
+        <li>Open the page</li>
+        <li>Wait until it loads</li>
+        <li>Click through the steps</li>
+        <li>Fill in the forms</li>
+      </ol>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Numerical analysis project</h3>
+        <p>My maths project in Python, applying numerical analysis methods, including linear regression.</p>
+        <p class="stack">Python, numerical analysis</p>
+      </div>
+      <div class="todo">
+        <svg id="plot" viewBox="0 0 100 70" role="img" aria-label="Scatter chart with a best fit line" style="width:100%;cursor:crosshair;display:block"></svg>
+        <p id="eq" role="status" style="font:500 15px var(--code)"></p>
+        <div class="links"><button class="btn" type="button" id="addpt">Add a random point</button><button class="btn" type="button" id="reset">Reset</button></div>
+        <p class="note">Click the chart to add points. This is a small web demo of linear regression.</p>
+      </div>
+    </article>
+
+    <div class="minor">
+      <article>
+        <h3>This portfolio</h3>
+        <p>One page in plain HTML, CSS and JavaScript. Each new project gets added here with a link to its code.</p>
+        <div class="links"><a href="https://github.com/saifmohammedsm74-design/saif-portfolio">View the code</a></div>
+      </article>
+      <article class="planned">
+        <h3>German flashcards (planned)</h3>
+        <p>A web app that shows German words again just before I would forget them, using Python, Flask and SQLite.</p>
+      </article>
     </div>
   </section>
 
-  <section id="languages">
-    <div class="head"><span class="num">05</span><h2>Spoken, not just coded</h2></div>
-    <div class="langs">
-      <div class="lang"><b>Arabic</b><span>Native</span><div class="bar"><i style="width:100%"></i></div></div>
-      <div class="lang"><b>English</b><span>Working level</span><div class="bar"><i style="width:70%"></i></div></div>
-      <div class="lang"><b>Deutsch</b><span>Working toward B1</span><div class="bar"><i style="width:15%"></i></div></div>
-    </div>
+  <section class="two" id="skills">
+    <h2>Skills and study</h2>
+    <dl>
+      <div class="row"><dt>Using now</dt><dd>Python, Playwright, browser automation, JSON</dd></div>
+      <div class="row"><dt>Building up</dt><dd>HTML, CSS, JavaScript, Git and GitHub</dd></div>
+      <div class="row"><dt>Next</dt><dd>Flask, SQL, REST APIs</dd></div>
+      <div class="row"><dt>Course</dt><dd>AI Fluency, Claude Academy (completed). <a href="https://academy.claude.com/verify/b3b71a218c2a6fcc2dba0af68928d9a8" target="_blank" rel="noopener">View badge</a></dd></div>
+      <div class="row"><dt>Languages</dt><dd>Arabic (native), English (working level), German (working toward B1)</dd></div>
+    </dl>
   </section>
+</main>
 
-  <section id="contact">
-    <div class="head"><span class="num">06</span><h2>Let's talk</h2></div>
-    <a class="big-mail" href="mailto:saif.mohammed.sm74@gmail.com">saif.mohammed.sm74@gmail.com</a>
-    <div class="links">
-      <span>GitHub → <a href="https://github.com/saifmohammedsm74-design">saifmohammedsm74-design</a></span>
-      <span>LinkedIn → <a href="https://www.linkedin.com/in/saif-mohammed-eg" target="_blank" rel="noopener">saif-mohammed-eg</a></span>
-      <span>Based in Egypt</span>
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <a class="mail" href="mailto:saif.mohammed.sm74@gmail.com">saif.mohammed.sm74@gmail.com</a>
+    <div class="actions">
+      <a class="btn" href="https://github.com/saifmohammedsm74-design" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/saif-mohammed-eg" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-  </section>
-
-  <footer>© 2026 Saif · built with HTML and CSS</footer>
+    <footer>© 2026 Saif Mohamed, Egypt</footer>
+  </div>
 </div>
+
+<script>
+// Hero replay: a pointer fills the form while the matching script line lights up.
+(function(){
+  const $ = id => document.getElementById(id);
+  const lines = document.querySelectorAll('.script span');
+  const fields = ['name','studies','builds','learning'].map($);
+  const values = fields.map(f => f.textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let busy = false;
+
+  function point(el){
+    const box = $('browser').getBoundingClientRect(), r = el.getBoundingClientRect();
+    $('pointer').style.transform = `translate(${r.left-box.left+r.width*.6}px,${r.top-box.top+r.height*.5}px)`;
+  }
+  function step(i, el){
+    lines.forEach((l,n) => l.classList.toggle('live', n===i));
+    document.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+    if(el){ el.classList.add('on'); point(el); }
+  }
+  async function run(){
+    if(busy || still) return;
+    busy = true; $('run').disabled = true;
+    fields.forEach(f => f.textContent = '');
+    $('send').classList.remove('done'); $('send').textContent = 'Say hello';
+    $('status').textContent = 'Running the script...';
+    step(0); await wait(500);
+    for(let i=0;i<fields.length;i++){
+      step(i+1, fields[i]); await wait(600);
+      for(const ch of values[i]){ fields[i].textContent += ch; await wait(35); }
+    }
+    step(5, $('send')); await wait(700);
+    $('send').classList.add('done'); $('send').textContent = 'Hello, nice to meet you';
+    step(-1); $('status').textContent = 'Script finished.';
+    busy = false; $('run').disabled = false;
+  }
+  if(still) $('run').hidden = true;
+  $('run').addEventListener('click', run);
+  run();
+
+  // Task demo (kept in memory only)
+  const tasks = [{t:'Write a README', done:true},{t:'Practise German words', done:false}];
+  function draw(){
+    $('list').replaceChildren(...tasks.map((task,i) => {
+      const li = document.createElement('li');
+      if(task.done) li.className = 'done';
+      const s = document.createElement('span'); s.textContent = task.t;
+      const btn = (label, fn) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.setAttribute('aria-label', label + ': ' + task.t);
+        b.onclick = () => { fn(); draw(); };
+        return b;
+      };
+      li.append(s,
+        btn(task.done ? 'Undo' : 'Done', () => task.done = !task.done),
+        btn('Edit', () => { const v = prompt('Edit task', task.t); if(v && v.trim()) task.t = v.trim(); }),
+        btn('Delete', () => tasks.splice(i,1)));
+      return li;
+    }));
+  }
+  $('add').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('new').value.trim();
+    if(v){ tasks.push({t:v, done:false}); $('new').value=''; draw(); }
+  });
+  draw();
+  // Least-squares line demo
+  const start = [[10,18],[25,24],[40,38],[55,35],[70,52],[88,58]];
+  let pts = start.slice();
+  function plot(){
+    const n = pts.length;
+    let sx=0, sy=0, sxy=0, sxx=0;
+    pts.forEach(([x,y]) => { sx+=x; sy+=y; sxy+=x*y; sxx+=x*x; });
+    const d = n*sxx - sx*sx;
+    let out = pts.map(([x,y]) => `<circle cx="${x}" cy="${70-y}" r="1.8" fill="var(--link)"/>`).join('');
+    if(d){
+      const b = (n*sxy - sx*sy)/d, a = (sy - b*sx)/n;
+      out += `<line x1="0" y1="${70-a}" x2="100" y2="${70-a-b*100}" stroke="var(--signal)" stroke-width="1"/>`;
+      $('eq').textContent = `y = ${a.toFixed(2)} ${b<0?'-':'+'} ${Math.abs(b).toFixed(2)}x`;
+    } else $('eq').textContent = 'Add points at different x values.';
+    $('plot').innerHTML = out;
+  }
+  $('plot').addEventListener('click', e => {
+    const m = $('plot').getScreenCTM(); if(!m) return;
+    const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    pts.push([q.x, 70-q.y]); plot();
+  });
+  $('addpt').onclick = () => { pts.push([5+Math.random()*90, 5+Math.random()*60]); plot(); };
+  $('reset').onclick = () => { pts = start.slice(); plot(); };
+  plot();
+})();
+</script>
 </body>
 </html>
